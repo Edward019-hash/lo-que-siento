@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dedicatoria - Edward-Night 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Georgia', 'Arial', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a0a2a 0%, #2a1a3a 50%, #1a0a2a 100%);
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    
+    /* Estrellas de fondo */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle, rgba(255, 215, 0, 0.15) 2px, transparent 2px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+    
+    /* Corazones flotantes animados */
+    .floating-heart {
+      position: absolute;
+      color: #ff69b4;
+      font-size: 20px;
+      pointer-events: none;
+      animation: floatHeart 8s linear infinite;
+      opacity: 0;
+      z-index: 0;
+    }
+    
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      90% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .content {
+      text-align: center;
+      color: #ffd700;
+      padding: 2rem;
+      background: rgba(26, 10, 42, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      max-width: 90%;
+      font-size: 1.5rem;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      z-index: 1;
+      position: relative;
+      display: none;
+      border: 1px solid rgba(255, 107, 157, 0.4);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 30px rgba(255, 107, 157, 0.2);
+      font-family: 'Georgia', cursive;
+    }
+
+    /* Overlay para oscurecer */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a0a2a, #2a1a3a);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 3s ease-in-out;
+      z-index: 5;
+    }
+
+    @media (max-width: 600px) {
+      .content {
+        font-size: 1rem;
+        padding: 1.5rem;
+        line-height: 1.6;
+      }
+    }
+
+    button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2rem;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      border: none;
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(255, 105, 180, 0.5);
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s ease;
+      outline: none;
+      font-family: 'Georgia', cursive;
+      font-weight: bold;
+    }
+    button:hover, button:focus {
+      transform: translate(-50%, -50%) scale(1.05);
+      box-shadow: 0 6px 25px rgba(255, 105, 180, 0.7);
+    }
+    button:active {
+      transform: translate(-50%, -50%) scale(0.98);
+    }
+    
+    /* Créditos */
+    .credits {
+      position: fixed;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 215, 215, 0.7);
+      font-family: 'Georgia', cursive;
+      font-size: 11px;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 6px 18px;
+      border-radius: 30px;
+      backdrop-filter: blur(5px);
+      letter-spacing: 1px;
+      pointer-events: none;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 107, 157, 0.4);
+    }
+    
+    .credits span {
+      color: #ff6b9d;
+      font-weight: bold;
+    }
+    
+    @media (max-width: 600px) {
+      .credits {
+        font-size: 9px;
+        white-space: nowrap;
+      }
+      button {
+        font-size: 1.3rem;
+        padding: 0.8rem 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="start-btn">💖 Presiona 💖</button>
+  <div class="content" id="animated-text"></div>
+  <div class="overlay" id="overlay"></div>
+  
+  <!-- Créditos -->
+  <div class="credits">
+    ✨ hecho con amor por <span>Edward-Night</span> 💖
+  </div>
+
+  <script>
+    // Frase romántica y emotiva
+    const text = `💖 Si algún día me extrañas, recuerda 💖
+  
+✨ que cada lágrima que derramé fue por ti, ✨
+🌸 y cada sonrisa fue para mostrarte lo mucho que te quiero. 🌸
+
+💕 Pasé noches pensando en lo que podríamos ser, 💕
+🌟 imaginando momentos que quiero vivir contigo, 🌟
+💗 y sé que juntos podemos construir algo hermoso. 💗
+
+🌹 Aprendí que la vida es mejor a tu lado, 🌹
+💫 y cada día que pasa quiero estar más cerca de ti. 💫
+
+💘 Porque aunque el camino no sea fácil, 💘
+💖 mereces todo mi amor y mi corazón. 💖
+
+✨ Te quiero más de lo que las palabras pueden expresar. ✨`;
+
+    const startBtn = document.getElementById("start-btn");
+    const animatedText = document.getElementById("animated-text");
+    const overlay = document.getElementById("overlay");
+    let index = 0;
+
+    // Crear corazones flotantes
+    function createFloatingHearts() {
+      const heartSymbols = ['❤️', '💖', '💕', '💗', '💓', '💞', '💘', '💝'];
+      for (let i = 0; i < 50; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (Math.random() * 8 + 6) + 's';
+        heart.style.animationDelay = Math.random() * 15 + 's';
+        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        heart.style.opacity = Math.random() * 0.5 + 0.3;
+        document.body.appendChild(heart);
+      }
+    }
+
+    function typeWriter() {
+      if (index < text.length) {
+        animatedText.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, 40);
+      } else {
+        // Cuando termina, oscurecer progresivamente
+        setTimeout(() => {
+          overlay.style.opacity = 1;
+        }, 1000);
+      }
+    }
+
+    startBtn.onclick = function() {
+      createFloatingHearts();
+      startBtn.style.display = "none";
+      animatedText.style.display = "block";
+      typeWriter();
+      
+      // Reproducir audio opcional
+      console.log("%c✨ Dedicatoria de Amor - Edward-Night ✨", "color: #ff69b4; font-size: 14px; font-family: monospace;");
+    };
+  </script>
+</body>
+</html>
